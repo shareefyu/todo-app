@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule</title>
+</head>
+<body>
+    <h1>Schedule a Task</h1>
+    <form id="scheduleForm">
+        <label for="taskTitle">Task Title:</label><br>
+        <input type="text" id="taskTitle" name="taskTitle" required><br><br>
+
+        <label for="taskDescription">Description:</label><br>
+        <textarea id="taskDescription" name="taskDescription" rows="3"></textarea><br><br>
+
+        <label for="taskDate">Date:</label><br>
+        <input type="date" id="taskDate" name="taskDate" required><br><br>
+
+        <label for="taskTime">Time:</label><br>
+        <input type="time" id="taskTime" name="taskTime"><br><br>
+
+        <button type="submit">Add Task</button>
+    </form>
+    <div id="taskList">
+        <h2>Your Scheduled Tasks</h2>
+        <ul id="tasks"></ul>
+    </div>
+    <script>
+       
+        const user = localStorage.getItem('Users');
+        const currentUser = JSON.parse(user) || [];
+        function saveTaskForUser(task) {
+            if (!currentUser) return;
+            const allUserTasks = JSON.parse(localStorage.getItem('userTasks')) || {};
+            if (!allUserTasks[currentUser]) {
+                allUserTasks[currentUser] = [];
+            }
+            allUserTasks[currentUser].push(task);
+            localStorage.setItem('userTasks', JSON.stringify(allUserTasks));
+        }
+
+        document.getElementById('scheduleForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('taskTitle').value;
+            const description = document.getElementById('taskDescription').value;
+            const date = document.getElementById('taskDate').value;
+            const time = document.getElementById('taskTime').value;
+
+            const taskItem = document.createElement('li');
+            taskItem.textContent = `${title} - ${description} (on ${date} at ${time})`;
+
+            document.getElementById('tasks').appendChild(taskItem);
+
+            saveTaskForUser({title, description, date, time});
+
+            this.reset();
+        });
+
+        // Load tasks for current user on page load
+        if (currentUser) {
+            const allUserTasks = JSON.parse(localStorage.getItem('userTasks')) || {};
+            const userTasks = allUserTasks[currentUser] || [];
+            userTasks.forEach(task => {
+                const taskItem = document.createElement('li');
+                taskItem.textContent = `${task.title} - ${task.description} (on ${task.date} at ${task.time})`;
+                document.getElementById('tasks').appendChild(taskItem);
+            });
+        }
+        
+        
+        
+
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #taskList ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        #taskList li {
+            background-color: #f8f9fa;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</body>
+</html>

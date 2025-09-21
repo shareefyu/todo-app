@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <section class="contact">
+    <div class="container text-center">
+       <h2 class="section-heading text-center">Contact Me</h2>
+       <form>
+           <div class="mb-3">
+               <label for="name" class="form-label">Name</label>
+               <input type="text" class="form-control" id="name" placeholder="Enter your name">
+           </div>
+           <div class="mb-3">
+               <label for="email" class="form-label">Email</label>
+               <input type="email" class="form-control" id="email" placeholder="Enter your email">
+           </div>
+           <div class="mb-3">
+               <label for="message" class="form-label">Message</label>
+               <textarea class="form-control" id="message" rows="4" placeholder="Your message"></textarea>
+           </div>
+           <button type="submit" class="btn btn-primary">Send Message</button>
+    <div class="container text-center social-icons">
+        <p>You can also connect with me on social media:</p>
+        <a href="" class="btn btn-outline-primary"><i class="fab fa-snapchat"></i></a>
+        <a href="" class="btn btn-outline-info"><i class="fab fa-twitter"></i></a>
+        <a href="" class="btn btn-outline-danger"><i class="fab fa-instagram"></i></a>
+        <a href="" class="btn btn-outline-success"><i class="fab fa-github"></i></a>
+    </div>
+         </form>
+</section>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous">
+    //store contact form data in local storage
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+        const contactData = { name, email, message };
+        let contacts = JSON.parse(localStorage.getItem('contacts')) || [];
+        contacts.push(contactData);
+        localStorage.setItem('contacts', JSON.stringify(contacts));
+        alert('Thank you for contacting us!');
+        form.reset();
+    });
+</script>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4;
+    }
+    .contact {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+        margin-bottom: 20px;
+    }
+    .form-label {
+        display: block;
+        margin-bottom: 5px;
+    }
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+    .social-icons a {
+        margin: 0 10px;
+        text-decoration: none;
+    }
+    .social-icons i {
+        font-size: 24px;
+    }
+    @media (max-width: 768px) {
+        .contact {
+            max-width: 95%;
+            margin: 20px auto;
+            padding: 10px;
+        }
+        h2 {
+            font-size: 1.5rem;
+        }
+        .form-control {
+            padding: 8px;
+            font-size: 1rem;
+        }
+        .btn-primary, .btn {
+            width: 100%;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        .social-icons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .social-icons a {
+            margin: 8px 0;
+        }
+    }
+    @media (max-width: 480px) {
+        .contact {
+            padding: 5px;
+        }
+        h2 {
+            font-size: 1.2rem;
+        }
+        .form-label {
+            font-size: 0.95rem;
+        }
+        .social-icons i {
+            font-size: 20px;
+        }
+    }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

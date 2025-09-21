@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Register</h2>
+    <div class="box">
+        <input type="text" id="regName" placeholder="Name" required pattern="[A-Za-z\s]{3,}">
+        <input type="email" id="regEmail" placeholder="Email" required pattern="[A-Za-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+        <input type="password" id="regPassword" placeholder="Password" required pattern="(?=.*[A-Z])(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}" title="Password must be at least 8 characters long, include one uppercase letter and one special character (!@#$%^&*)">
+        <button onclick="doRegister()">Register</button>
+    </div>
+    <script>
+        function doRegister() {
+        let name = document.getElementById("regName").value;
+        let email = document.getElementById("regEmail").value;
+        let password = document.getElementById("regPassword").value;
+        alert(register(name, email, password));
+}
+        function register (name, email, password) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            return "Please enter a valid email address";
+        }
+        const passwordRegex = /^(?=.*[A-Za-z]\s)(?=.*\d)[A-Za-z\d]{8,}$/;
+        // if (!passwordRegex.test(password)) {
+        //     return "Password must be at least 8 characters long and contain at least one letter and one number";
+        // }
+        const nameRegex = /^[a-zA-Z\s]{3,}$/;
+        if (!nameRegex.test(name)) {
+            return "Name must contain only letters and spaces and be at least 3 characters long";
+        }
+
+        // get item from local storage
+        // convert from string
+        const getusers = localStorage.getItem("users");
+        
+        const users = JSON.parse(getusers) || [];
+
+        const check = users.find((user) => user.email === email);
+
+        if (check) {
+            return "Email aready exist";
+        }
+        users.push({name, email, password});
+        const str = JSON.stringify(users);
+        localStorage.setItem("users",str);
+        window.location.href = 'login.html';
+        return "Registration successful";
+        
+
+    }
+    </script>
+    <style>
+        body {
+            background: #f0f4f8;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        h2 {
+            margin-top: 50px;
+            color: #333;
+        }
+        .box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 300px;
+            margin-top: 20px;
+        }
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        button {
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</body>
+</html>
